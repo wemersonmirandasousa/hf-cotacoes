@@ -42,6 +42,28 @@
   .aviso-mudancas { display: none; background: #fff3cd; border: 1.5px solid #c9a227; color: #6b5410; border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 16px; line-height: 1.5; }
   .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; }
   footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; letter-spacing: 1px; }
+  .layout { display: flex; gap: 10px; align-items: flex-start; text-align: center; }
+  .sidebar { flex: 0 0 96px; position: sticky; top: 8px; display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 16px); overflow-y: auto; padding-bottom: 6px; }
+  .sidebar .chip { flex-direction: column; gap: 3px; padding: 7px 4px; border-radius: 14px; font-size: 10.5px; width: 100%; }
+  .sidebar .chip img { width: 30px; height: 30px; }
+  .conteudo { flex: 1; min-width: 0; }
+  @media (max-width: 560px) {
+    body { padding: 0 8px 28px; }
+    h1 { font-size: 21px; margin-top: 12px; }
+    .sub { font-size: 11px; margin-bottom: 10px; }
+    button#atualizar { font-size: 13px; padding: 9px 20px; }
+    .quando { font-size: 10.5px; margin: 7px 0 10px; }
+    .destaque { padding: 10px; margin-bottom: 12px; border-radius: 14px; }
+    .destaque img { width: 84px; height: 58px; }
+    .destaque .valor { font-size: 22px; }
+    .destaque .nome { font-size: 13px; }
+    .grade { gap: 8px; }
+    .cartao { padding: 7px 7px 9px; border-radius: 12px; }
+    .cartao img { height: 58px; }
+    .cartao .nome { font-size: 11.5px; margin-top: 6px; }
+    .cartao .valor { font-size: 16.5px; }
+    .cartao .data { font-size: 9.5px; }
+  }
   .fundo-modal { display: none; position: fixed; inset: 0; background: rgba(10,30,16,.55); z-index: 50; padding: 18px 14px; overflow-y: auto; }
   .fundo-modal.aberto { display: block; }
   .modal { background: #fff; border-radius: 20px; max-width: 520px; margin: 0 auto; padding: 18px; text-align: center; border-top: 4px solid #c9a227; }
@@ -72,10 +94,14 @@
 
   <div class="destaque" id="destaque"></div>
 
-  <div class="filtros" id="filtros"></div>
-  <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
-  <div class="aviso-mudancas" id="aviso-mudancas"></div>
-  <div class="grade" id="grade"></div>
+  <div class="layout">
+    <aside class="sidebar" id="filtros"></aside>
+    <div class="conteudo">
+      <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
+      <div class="aviso-mudancas" id="aviso-mudancas"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </div>
 
   <footer>Fonte: HF Brasil / Cepea (hfbrasil.org.br)</footer>
 
