@@ -98,6 +98,7 @@
   <p class="sub">HF Brasil / Cepea</p>
   <button id="atualizar">Atualizar</button>
   <p class="quando" id="quando">Carregando...</p>
+  <p class="quando" id="dolar-hoje"></p>
 
 
   <div class="layout">
@@ -147,6 +148,17 @@
   var IMGS = {"banana": "https://static.vecteezy.com/system/resources/thumbnails/015/942/809/small/bunch-of-bananas-banana-on-wooden-background-ripe-banana-fruit-on-floor-top-view-free-photo.JPG", "tomate": "https://cdn.creazilla.com/photos/837626/tomato-vegetable-food-photo-md.jpeg", "batata": "https://static.vecteezy.com/system/resources/thumbnails/013/418/050/small/fresh-raw-young-potatoes-in-pile-photo.jpg", "cebola": "https://static.vecteezy.com/system/resources/thumbnails/074/137/672/small/close-up-of-fresh-onions-with-golden-brown-skins-piled-together-in-a-natural-composition-free-photo.jpeg", "cenoura": "https://static.vecteezy.com/system/resources/thumbnails/004/829/199/small/a-bunch-of-freshly-picked-carrots-photo.jpg", "maca": "https://static.vecteezy.com/system/resources/thumbnails/011/653/408/small/fresh-apple-as-a-background-for-designers-freshly-harvested-apples-from-an-apple-tree-photo.jpg", "mamao": "https://static.vecteezy.com/system/resources/thumbnails/028/562/966/small/fresh-ripe-papaya-free-photo.jpg", "manga": "https://static.vecteezy.com/system/resources/thumbnails/007/193/780/small/four-whole-mango-fruits-on-wooden-table-and-cut-into-slices-large-juicy-bright-ripe-yellow-fruits-photo.jpg", "melao": "https://static.vecteezy.com/system/resources/thumbnails/047/985/655/small/sweet-and-fresh-melons-are-appetizing-isolated-on-white-background-photo.JPG", "melancia": "https://www.nutritionfact.in/wp-content/uploads/2021/04/watermelon-1536x864.jpg", "uva": "https://static.vecteezy.com/system/resources/thumbnails/030/639/310/small/grapes-image-hd-free-photo.jpg", "alface": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg/500px-2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg", "citros": "https://static.vecteezy.com/system/resources/thumbnails/052/949/193/small/fresh-oranges-stacked-with-a-sliced-orange-showing-juicy-interior-close-up-photo.jpeg"};
   var UNIDADES = { banana: 'cx', tomate: 'cx', batata: 'cx', cebola: 'cx', maca: 'cx', mamao: 'cx', melao: 'cx', alface: 'cx', cenoura: 'cx', melancia: 'kg', uva: 'kg', manga: 'kg' };
   var itensAtuais = [];
+  var DOLAR = null;
+  function buscarDolar() {
+    fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        DOLAR = parseFloat(j.USDBRL.ask);
+        document.getElementById('dolar-hoje').textContent = 'Dólar hoje: R$ ' + DOLAR.toFixed(2).replace('.', ',') + ' (venda)';
+        renderGrade();
+      })
+      .catch(function () {});
+  }
   var filtroAtual = 'todas';
   var itemAberto = null;
   function chave(nome) {
@@ -224,6 +236,7 @@
         '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
         '<div class="nome">' + it.cultura + '</div>' +
         '<div class="valor">' + (it.valorTxt || brl(it.preco)) + '</div>' +
+        (it.moeda === 'US$' && DOLAR && it.valores && it.valores.length ? '<div class="data" style="color:#14532d;font-weight:700">≈ ' + brl(it.valores[0] * DOLAR) + '/' + (it.unidade || 'kg') + ' no dólar de hoje</div>' : '') +
         '<div class="data">' + it.data + '</div>';
       d.addEventListener('click', function () { abrir(it); });
       g.appendChild(d);
@@ -243,16 +256,22 @@
     document.getElementById('m-img').src = IMGS[k];
     document.getElementById('m-nome').textContent = it.cultura;
     var moeda = it.moeda || 'R$';
+    var conv = (moeda === 'US$' && DOLAR && it.valores && it.valores.length) ? Math.round(it.valores[0] * DOLAR * 100) / 100 : null;
+    it._moedaCalc = conv ? 'R$' : moeda;
     document.getElementById('m-preco').innerHTML = (it.valorTxt || brl(it.preco)) + '<small>/' + (un === 'cx' ? 'caixa' : 'kg') + '</small>';
     var specs = '';
     specs += '<div><b>Produto</b><span>' + it.cultura + '</span></div>';
     specs += '<div><b>Data da cotação</b><span>' + it.data + '</span></div>';
     specs += '<div><b>Unidade da cotação</b><span>' + (un === 'cx' ? 'Por caixa' : 'Por quilo (kg)') + '</span></div>';
     specs += '<div><b>Origem do preço</b><span>' + (it.origem || 'Tabela HF Brasil / Cepea') + '</span></div>';
+    if (moeda === 'US$') {
+      specs += '<div><b>Dólar hoje</b><span>' + (DOLAR ? 'R$ ' + DOLAR.toFixed(2).replace('.', ',') + ' (venda)' : 'indisponível agora') + '</span></div>';
+      specs += '<div><b>Convertido</b><span>' + (conv ? brl(conv) + ' por ' + (un === 'cx' ? 'caixa' : 'quilo (kg)') : '—') + '</span></div>';
+    }
     if (it.valores && it.valores.length > 1) specs += '<div><b>Faixa na matéria</b><span>' + moeda + ' ' + num(Math.min.apply(null, it.valores)) + ' – ' + num(Math.max.apply(null, it.valores)) + '</span></div>';
     specs += '<div><b>Fonte</b><span>HF Brasil / Cepea</span></div>';
     document.getElementById('m-specs').innerHTML = specs;
-    document.getElementById('c-preco').value = precoNumerico(it);
+    document.getElementById('c-preco').value = conv ? conv : precoNumerico(it);
     document.getElementById('fundo-modal').classList.add('aberto');
     calcular();
   }
@@ -264,7 +283,7 @@
     var preco = parseFloat(document.getElementById('c-preco').value) || 0;
     var totalKg = med === 'kg' ? q : (med === 't' ? q * 1000 : q * kgcx);
     var total = itemAberto._un === 'kg' ? totalKg * preco : (totalKg / kgcx) * preco;
-    var moeda = itemAberto.moeda || 'R$';
+    var moeda = itemAberto._moedaCalc || itemAberto.moeda || 'R$';
     document.getElementById('c-total').textContent = moeda + ' ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     document.getElementById('c-detalhe').textContent = 'Carga de ' + num(totalKg) + ' kg • preço de ' + moeda + ' ' + num(preco) + '/' + (itemAberto._un === 'cx' ? 'caixa' : 'kg');
   }
@@ -333,6 +352,7 @@
   }
   renderDestaque();
   document.getElementById('atualizar').addEventListener('click', carregar);
+  buscarDolar();
   carregar();
 </script>
 </body>
