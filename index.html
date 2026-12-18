@@ -263,6 +263,7 @@
     specs += '<div><b>Produto</b><span>' + it.cultura + '</span></div>';
     specs += '<div><b>Data da cotação</b><span>' + it.data + '</span></div>';
     specs += '<div><b>Unidade da cotação</b><span>' + (un === 'cx' ? 'Por caixa' : 'Por quilo (kg)') + '</span></div>';
+    if (un === 'cx') specs += '<div><b style="color:#14532d">Preço do quilo</b><span id="p-quilo" style="color:#14532d;font-weight:800"></span></div>';
     specs += '<div><b>Origem do preço</b><span>' + (it.origem || 'Tabela HF Brasil / Cepea') + '</span></div>';
     if (moeda === 'US$') {
       specs += '<div><b>Dólar hoje</b><span>' + (DOLAR ? 'R$ ' + DOLAR.toFixed(2).replace('.', ',') + ' (venda)' : 'indisponível agora') + '</span></div>';
@@ -283,6 +284,8 @@
     var preco = parseFloat(document.getElementById('c-preco').value) || 0;
     var totalKg = med === 'kg' ? q : (med === 't' ? q * 1000 : q * kgcx);
     var total = itemAberto._un === 'kg' ? totalKg * preco : (totalKg / kgcx) * preco;
+    var pq = document.getElementById('p-quilo');
+    if (pq && itemAberto._un === 'cx' && kgcx > 0) pq.textContent = brl(preco / kgcx) + '/kg (caixa de ' + num(kgcx) + ' kg)';
     var moeda = itemAberto._moedaCalc || itemAberto.moeda || 'R$';
     document.getElementById('c-total').textContent = moeda + ' ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     document.getElementById('c-detalhe').textContent = 'Carga de ' + num(totalKg) + ' kg • preço de ' + moeda + ' ' + num(preco) + '/' + (itemAberto._un === 'cx' ? 'caixa' : 'kg');
