@@ -53,10 +53,6 @@
     .sub { font-size: 11px; margin-bottom: 10px; }
     button#atualizar { font-size: 13px; padding: 9px 20px; }
     .quando { font-size: 10.5px; margin: 7px 0 10px; }
-    .destaque { padding: 10px; margin-bottom: 12px; border-radius: 14px; }
-    .destaque img { width: 84px; height: 58px; }
-    .destaque .valor { font-size: 22px; }
-    .destaque .nome { font-size: 13px; }
     .grade { gap: 8px; }
     .cartao { padding: 7px 7px 9px; border-radius: 12px; }
     .cartao img { height: 58px; }
@@ -282,19 +278,21 @@
     if (salvo) {
       var un = salvo.unidade || UNIDADES[chave(salvo.cultura)] || 'kg';
       d.innerHTML = '<img src="' + IMGS[chave(salvo.cultura)] + '" alt="">' +
-        '<div class="rotulo">Última fruta consultada</div>' +
-        '<div class="linha" id="linha-salva"><span class="nome">' + salvo.cultura + '</span>' +
-        '<span class="valor">' + (salvo.valorTxt || brl(salvo.preco)) + '<small>/' + (un === 'cx' ? 'caixa' : 'kg') + '</small></span>' +
-        '<div class="data">' + salvo.data + '</div><span class="toque">Toque para detalhes e cálculo</span></div>';
-      document.getElementById('linha-salva').addEventListener('click', function () { abrir(salvo); });
+        '<div class="meio"><div class="rotulo">Última fruta consultada</div>' +
+        '<span class="nome">' + salvo.cultura + '</span>' +
+        '<div class="data">' + salvo.data + '</div></div>' +
+        '<span class="valor">' + (salvo.valorTxt || brl(salvo.preco)) + '<small>/' + (un === 'cx' ? 'cx' : 'kg') + '</small></span>';
+      d.style.cursor = 'pointer';
+      d.onclick = function () { abrir(salvo); };
     } else {
       d.innerHTML = '<img src="' + IMGS['banana'] + '" alt="">' +
-        '<div class="rotulo">Banana no Norte de Minas</div>' +
+        '<div class="duas">' +
         BANANA_NM.map(function (b, i) {
-          return '<div class="linha" data-i="' + i + '"><span class="nome">' + b.cultura.split(' — ')[0] + '</span>' +
-          '<span class="valor">' + brl(b.preco) + '<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>';
-        }).join('');
-      d.querySelectorAll('.linha').forEach(function (el) {
+          return '<div class="metade" data-i="' + i + '"><div class="rotulo">' + (i === 0 ? 'Banana no Norte de Minas' : '&nbsp;') + '</div>' +
+          '<span class="nome">' + b.cultura.split(' — ')[0].replace('Banana ', '') + '</span><br>' +
+          '<span class="valor">' + brl(b.preco) + '<small>/kg</small></span></div>';
+        }).join('') + '</div>';
+      d.querySelectorAll('.metade').forEach(function (el) {
         el.addEventListener('click', function () { abrir(BANANA_NM[Number(el.getAttribute('data-i'))]); });
       });
     }
