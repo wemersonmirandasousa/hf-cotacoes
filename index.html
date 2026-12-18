@@ -99,6 +99,7 @@
   <button id="atualizar">Atualizar</button>
   <p class="quando" id="quando">Carregando...</p>
   <p class="quando" id="dolar-hoje"></p>
+  <p class="quando" id="fonte-quando"></p>
 
 
   <div class="layout">
@@ -359,7 +360,12 @@
         detectarMudancas();
         renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
-        document.getElementById('quando').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR');
+        document.getElementById('quando').textContent = 'Consulta feita em ' + new Date().toLocaleString('pt-BR');
+        var datas = itensAtuais.map(function (it) { return it.data; }).filter(Boolean).map(function (s) { var p = s.split('/'); return new Date(+p[2], +p[1] - 1, +p[0]); });
+        if (datas.length) {
+          var mx = new Date(Math.max.apply(null, datas));
+          document.getElementById('fonte-quando').textContent = 'HF Brasil atualizado até ' + ('0' + mx.getDate()).slice(-2) + '/' + ('0' + (mx.getMonth() + 1)).slice(-2) + '/' + mx.getFullYear();
+        }
       })
       .catch(function () {
         document.getElementById('erro').style.display = 'block';
