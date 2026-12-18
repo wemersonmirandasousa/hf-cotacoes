@@ -6,37 +6,46 @@
 <title>Cotações HF Brasil</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #ffffff; color: #14210f; padding: 20px 16px 40px; max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
-  .sub { color: #6b7a66; font-size: 13px; margin: 4px 0 16px; }
-  button#atualizar { background: #58b368; color: #fff; border: 0; font-size: 16px; font-weight: 700; padding: 12px 26px; border-radius: 999px; cursor: pointer; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #f8f5ec; color: #17351d; padding: 0 16px 40px; max-width: 560px; margin: 0 auto; text-align: center; }
+  .topo { background: #14532d; color: #fff; margin: 0 -16px; padding: 22px 16px 18px; border-bottom: 4px solid #c9a227; }
+  .topo .marcas { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #e7c65a; text-transform: uppercase; }
+  .topo .lema { font-size: 11px; letter-spacing: 1px; color: #cfe3d2; text-transform: uppercase; margin-top: 4px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; margin-top: 22px; }
+  .sub { color: #5f7263; font-size: 13px; margin: 4px 0 16px; text-transform: uppercase; letter-spacing: 1px; }
+  button#atualizar { background: #14532d; color: #fff; border: 0; font-size: 16px; font-weight: 700; padding: 12px 30px; border-radius: 999px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: inset 0 0 0 2px #c9a227; }
   button#atualizar:active { transform: scale(.97); }
-  .quando { color: #8a9784; font-size: 12px; margin: 10px 0 18px; }
-  .destaque { border: 2px solid #f0a832; border-radius: 18px; padding: 16px; margin-bottom: 20px; background: #fffaf0; }
-  .destaque .rotulo { color: #c77f0a; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; }
-  .destaque .linha { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; }
-  .destaque .linha + .linha { border-top: 1px solid #f3e3bd; }
-  .destaque .nome { font-size: 18px; font-weight: 700; }
-  .destaque .valor { font-size: 28px; font-weight: 800; }
-  .destaque .valor small { font-size: 14px; color: #8a9784; font-weight: 600; }
+  .quando { color: #7d8b7a; font-size: 12px; margin: 10px 0 18px; text-transform: uppercase; }
+  .destaque { border: 2px solid #c9a227; border-radius: 18px; padding: 16px; margin-bottom: 20px; background: #fffdf4; }
+  .destaque .rotulo { color: #a97b0f; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+  .destaque .linha { padding: 10px 0; }
+  .destaque .linha + .linha { border-top: 1px solid #eee0b3; }
+  .destaque .nome { display: block; font-size: 17px; font-weight: 700; text-transform: uppercase; }
+  .destaque .valor { display: block; font-size: 30px; font-weight: 800; color: #14532d; }
+  .destaque .valor small { font-size: 14px; color: #7d8b7a; font-weight: 600; }
   .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .cartao { background: #f4f8f2; border: 1px solid #e2ecdd; border-radius: 16px; padding: 16px 14px; }
+  .cartao { background: #ffffff; border: 1px solid #dde5d5; border-top: 3px solid #2e9e4f; border-radius: 16px; padding: 16px 10px; }
   .cartao .icone { font-size: 34px; line-height: 1; }
-  .cartao .nome { font-size: 15px; font-weight: 700; margin: 10px 0 2px; }
-  .cartao .valor { font-size: 21px; font-weight: 800; }
-  .cartao .data { font-size: 11px; color: #8a9784; margin-top: 2px; }
-  .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; }
-  footer { color: #8a9784; font-size: 11px; margin-top: 24px; text-align: center; }
+  .cartao .nome { font-size: 14px; font-weight: 700; margin: 10px 0 2px; text-transform: uppercase; }
+  .cartao .valor { font-size: 21px; font-weight: 800; color: #14532d; }
+  .cartao .data { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
+  .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; text-transform: uppercase; }
+  footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; text-transform: uppercase; letter-spacing: 1px; }
+  footer .f-marcas { color: #14532d; font-weight: 800; margin-bottom: 4px; }
 </style>
 </head>
 <body>
+  <div class="topo">
+    <div class="marcas">Lidera Agro • Aliança Alimentos</div>
+    <div class="lema">Qualidade e compromisso</div>
+  </div>
+
   <h1>Cotações de hoje</h1>
   <p class="sub">HF Brasil / Cepea</p>
   <button id="atualizar">Atualizar</button>
   <p class="quando" id="quando">Carregando...</p>
 
   <div class="destaque">
-    <div class="rotulo">BANANA NO NORTE DE MINAS</div>
+    <div class="rotulo">Banana no Norte de Minas</div>
     <div class="linha"><span class="nome">🍌 Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span></div>
     <div class="linha"><span class="nome">🍌 Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span></div>
   </div>
@@ -44,7 +53,10 @@
   <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
   <div class="grade" id="grade"></div>
 
-  <footer>Fonte: HF Brasil / Cepea (hfbrasil.org.br)</footer>
+  <footer>
+    <div class="f-marcas">Lidera Agro • Aliança Alimentos</div>
+    Fonte: HF Brasil / Cepea (hfbrasil.org.br)
+  </footer>
 
 <script>
   var API = 'https://hf-cotacoes-api.vercel.app';
