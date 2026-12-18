@@ -66,22 +66,23 @@
   }
   .fundo-modal { display: none; position: fixed; inset: 0; background: rgba(10,30,16,.55); z-index: 50; padding: 18px 14px; overflow-y: auto; }
   .fundo-modal.aberto { display: block; }
-  .modal { background: #fff; border-radius: 20px; max-width: 520px; margin: 0 auto; padding: 18px; text-align: center; border-top: 4px solid #c9a227; }
-  .modal img.grande { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; }
-  .modal h2 { font-size: 22px; margin: 12px 0 2px; }
-  .modal .preco { font-size: 32px; font-weight: 800; color: #14532d; }
-  .modal .preco small { font-size: 15px; color: #7d8b7a; font-weight: 600; }
-  .specs { text-align: left; margin: 14px 0; font-size: 13px; }
-  .specs div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid #eef1e6; }
+  .modal { background: #fff; border-radius: 18px; max-width: 400px; margin: 0 auto; padding: 14px; text-align: center; border-top: 4px solid #c9a227; }
+  .modal img.grande { width: 100%; height: 118px; object-fit: cover; border-radius: 12px; }
+  .modal h2 { font-size: 18px; margin: 9px 0 0; }
+  .modal .preco { font-size: 24px; font-weight: 800; color: #14532d; }
+  .modal .preco small { font-size: 13px; color: #7d8b7a; font-weight: 600; }
+  .specs { text-align: left; margin: 10px 0; font-size: 12px; }
+  .specs div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 2px; border-bottom: 1px solid #eef1e6; }
   .specs b { color: #5f7263; font-weight: 700; }
   .specs span { text-align: right; font-weight: 600; }
-  .calc { background: #f8f5ec; border: 1px solid #e3ddc4; border-radius: 14px; padding: 14px; margin-top: 6px; }
-  .calc h3 { font-size: 14px; letter-spacing: 1px; color: #14532d; margin-bottom: 10px; }
-  .calc label { display: block; font-size: 11px; font-weight: 700; color: #5f7263; margin: 10px 0 4px; text-align: left; }
-  .calc input, .calc select { width: 100%; font-size: 17px; padding: 10px; border: 1.5px solid #cfd8c8; border-radius: 10px; background: #fff; color: #17351d; text-transform: uppercase; }
-  .calc .total { font-size: 26px; font-weight: 800; color: #14532d; margin-top: 14px; }
-  .calc .detalhe { font-size: 12px; color: #7d8b7a; margin-top: 2px; }
-  .fechar { margin-top: 16px; background: #14532d; color: #fff; border: 0; font-size: 15px; font-weight: 700; padding: 12px 34px; border-radius: 999px; cursor: pointer; text-transform: uppercase; box-shadow: inset 0 0 0 2px #c9a227; }
+  .calc { background: #f8f5ec; border: 1px solid #e3ddc4; border-radius: 12px; padding: 10px 12px 12px; margin-top: 4px; }
+  .calc h3 { font-size: 12.5px; letter-spacing: 1px; color: #14532d; margin-bottom: 4px; }
+  .calc .linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .calc label { display: block; font-size: 10px; font-weight: 700; color: #5f7263; margin: 8px 0 3px; text-align: left; }
+  .calc input, .calc select { width: 100%; font-size: 15px; padding: 8px; border: 1.5px solid #cfd8c8; border-radius: 9px; background: #fff; color: #17351d; text-transform: uppercase; }
+  .calc .total { font-size: 21px; font-weight: 800; color: #14532d; margin-top: 10px; }
+  .calc .detalhe { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
+  .fechar { margin-top: 12px; background: #14532d; color: #fff; border: 0; font-size: 13.5px; font-weight: 700; padding: 10px 28px; border-radius: 999px; cursor: pointer; text-transform: uppercase; box-shadow: inset 0 0 0 2px #c9a227; }
 </style>
 </head>
 <body>
@@ -113,18 +114,22 @@
       <div class="specs" id="m-specs"></div>
       <div class="calc">
         <h3>Calcular a carga</h3>
-        <label>Quantidade da carga</label>
-        <input type="number" id="c-qtd" value="1000" min="0" step="any" inputmode="decimal">
-        <label>Medida</label>
-        <select id="c-medida">
-          <option value="kg">Quilos (kg)</option>
-          <option value="cx">Caixas</option>
-          <option value="t">Toneladas</option>
-        </select>
-        <label>Peso por caixa (kg)</label>
-        <input type="number" id="c-kgcx" value="20" min="1" step="any" inputmode="decimal">
-        <label>Preço aplicado (editável)</label>
-        <input type="number" id="c-preco" step="any" inputmode="decimal">
+        <div class="linha2">
+          <div><label>Quantidade da carga</label>
+          <input type="number" id="c-qtd" value="1000" min="0" step="any" inputmode="decimal"></div>
+          <div><label>Medida</label>
+          <select id="c-medida">
+            <option value="kg">Quilos (kg)</option>
+            <option value="cx">Caixas</option>
+            <option value="t">Toneladas</option>
+          </select></div>
+        </div>
+        <div class="linha2">
+          <div><label>Peso por caixa (kg)</label>
+          <input type="number" id="c-kgcx" value="20" min="1" step="any" inputmode="decimal"></div>
+          <div><label>Preço aplicado (editável)</label>
+          <input type="number" id="c-preco" step="any" inputmode="decimal"></div>
+        </div>
         <div class="total" id="c-total"></div>
         <div class="detalhe" id="c-detalhe"></div>
       </div>
