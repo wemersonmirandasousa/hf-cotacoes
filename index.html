@@ -16,23 +16,43 @@
   .destaque { border: 2px solid #c9a227; border-radius: 18px; padding: 16px; margin-bottom: 20px; background: #fffdf4; }
   .destaque img { width: 120px; height: 84px; object-fit: cover; border-radius: 12px; }
   .destaque .rotulo { color: #a97b0f; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin: 8px 0 2px; }
-  .destaque .linha { padding: 8px 0; }
+  .destaque .linha { padding: 8px 0; cursor: pointer; }
   .destaque .linha + .linha { border-top: 1px solid #eee0b3; }
   .destaque .nome { display: block; font-size: 16px; font-weight: 700; }
   .destaque .valor { display: block; font-size: 28px; font-weight: 800; color: #14532d; }
   .destaque .valor small { font-size: 14px; color: #7d8b7a; font-weight: 600; }
+  .toque { font-size: 10px; color: #a97b0f; letter-spacing: 1px; }
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
   .chip { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1.5px solid #cfd8c8; color: #17351d; font-size: 13px; font-weight: 700; padding: 6px 14px 6px 7px; border-radius: 999px; cursor: pointer; text-transform: uppercase; }
   .chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
   .chip.ativo { background: #14532d; color: #fff; border-color: #14532d; box-shadow: inset 0 0 0 1.5px #c9a227; }
   .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .cartao { background: #fff; border: 1px solid #dde5d5; border-top: 3px solid #2e9e4f; border-radius: 16px; padding: 10px 10px 14px; overflow: hidden; }
+  .cartao { background: #fff; border: 1px solid #dde5d5; border-top: 3px solid #2e9e4f; border-radius: 16px; padding: 10px 10px 14px; overflow: hidden; cursor: pointer; }
+  .cartao:active { transform: scale(.98); }
   .cartao img { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; }
   .cartao .nome { font-size: 14px; font-weight: 700; margin: 10px 0 2px; }
   .cartao .valor { font-size: 21px; font-weight: 800; color: #14532d; }
   .cartao .data { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
   .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; }
   footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; letter-spacing: 1px; }
+  .fundo-modal { display: none; position: fixed; inset: 0; background: rgba(10,30,16,.55); z-index: 50; padding: 18px 14px; overflow-y: auto; }
+  .fundo-modal.aberto { display: block; }
+  .modal { background: #fff; border-radius: 20px; max-width: 520px; margin: 0 auto; padding: 18px; text-align: center; border-top: 4px solid #c9a227; }
+  .modal img.grande { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; }
+  .modal h2 { font-size: 22px; margin: 12px 0 2px; }
+  .modal .preco { font-size: 32px; font-weight: 800; color: #14532d; }
+  .modal .preco small { font-size: 15px; color: #7d8b7a; font-weight: 600; }
+  .specs { text-align: left; margin: 14px 0; font-size: 13px; }
+  .specs div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid #eef1e6; }
+  .specs b { color: #5f7263; font-weight: 700; }
+  .specs span { text-align: right; font-weight: 600; }
+  .calc { background: #f8f5ec; border: 1px solid #e3ddc4; border-radius: 14px; padding: 14px; margin-top: 6px; }
+  .calc h3 { font-size: 14px; letter-spacing: 1px; color: #14532d; margin-bottom: 10px; }
+  .calc label { display: block; font-size: 11px; font-weight: 700; color: #5f7263; margin: 10px 0 4px; text-align: left; }
+  .calc input, .calc select { width: 100%; font-size: 17px; padding: 10px; border: 1.5px solid #cfd8c8; border-radius: 10px; background: #fff; color: #17351d; text-transform: uppercase; }
+  .calc .total { font-size: 26px; font-weight: 800; color: #14532d; margin-top: 14px; }
+  .calc .detalhe { font-size: 12px; color: #7d8b7a; margin-top: 2px; }
+  .fechar { margin-top: 16px; background: #14532d; color: #fff; border: 0; font-size: 15px; font-weight: 700; padding: 12px 34px; border-radius: 999px; cursor: pointer; text-transform: uppercase; box-shadow: inset 0 0 0 2px #c9a227; }
 </style>
 </head>
 <body>
@@ -46,8 +66,8 @@
   <div class="destaque">
     <img id="img-destaque" alt="Banana">
     <div class="rotulo">Banana no Norte de Minas</div>
-    <div class="linha"><span class="nome">Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span></div>
-    <div class="linha"><span class="nome">Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span></div>
+    <div class="linha" id="linha-nanica"><span class="nome">Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>
+    <div class="linha" id="linha-prata"><span class="nome">Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>
   </div>
 
   <div class="filtros" id="filtros"></div>
@@ -56,11 +76,40 @@
 
   <footer>Fonte: HF Brasil / Cepea (hfbrasil.org.br)</footer>
 
+  <div class="fundo-modal" id="fundo-modal">
+    <div class="modal">
+      <img class="grande" id="m-img" alt="">
+      <h2 id="m-nome"></h2>
+      <div class="preco" id="m-preco"></div>
+      <div class="specs" id="m-specs"></div>
+      <div class="calc">
+        <h3>Calcular a carga</h3>
+        <label>Quantidade da carga</label>
+        <input type="number" id="c-qtd" value="1000" min="0" step="any" inputmode="decimal">
+        <label>Medida</label>
+        <select id="c-medida">
+          <option value="kg">Quilos (kg)</option>
+          <option value="cx">Caixas</option>
+          <option value="t">Toneladas</option>
+        </select>
+        <label>Peso por caixa (kg)</label>
+        <input type="number" id="c-kgcx" value="20" min="1" step="any" inputmode="decimal">
+        <label>Preço aplicado (editável)</label>
+        <input type="number" id="c-preco" step="any" inputmode="decimal">
+        <div class="total" id="c-total"></div>
+        <div class="detalhe" id="c-detalhe"></div>
+      </div>
+      <button class="fechar" id="m-fechar">Fechar</button>
+    </div>
+  </div>
+
 <script>
   var API = 'https://hf-cotacoes-api.vercel.app';
   var IMGS = {"banana": "https://static.vecteezy.com/system/resources/thumbnails/015/942/809/small/bunch-of-bananas-banana-on-wooden-background-ripe-banana-fruit-on-floor-top-view-free-photo.JPG", "tomate": "https://cdn.creazilla.com/photos/837626/tomato-vegetable-food-photo-md.jpeg", "batata": "https://static.vecteezy.com/system/resources/thumbnails/013/418/050/small/fresh-raw-young-potatoes-in-pile-photo.jpg", "cebola": "https://static.vecteezy.com/system/resources/thumbnails/074/137/672/small/close-up-of-fresh-onions-with-golden-brown-skins-piled-together-in-a-natural-composition-free-photo.jpeg", "cenoura": "https://static.vecteezy.com/system/resources/thumbnails/004/829/199/small/a-bunch-of-freshly-picked-carrots-photo.jpg", "maca": "https://static.vecteezy.com/system/resources/thumbnails/011/653/408/small/fresh-apple-as-a-background-for-designers-freshly-harvested-apples-from-an-apple-tree-photo.jpg", "mamao": "https://static.vecteezy.com/system/resources/thumbnails/028/562/966/small/fresh-ripe-papaya-free-photo.jpg", "manga": "https://static.vecteezy.com/system/resources/thumbnails/007/193/780/small/four-whole-mango-fruits-on-wooden-table-and-cut-into-slices-large-juicy-bright-ripe-yellow-fruits-photo.jpg", "melao": "https://static.vecteezy.com/system/resources/thumbnails/047/985/655/small/sweet-and-fresh-melons-are-appetizing-isolated-on-white-background-photo.JPG", "melancia": "https://www.nutritionfact.in/wp-content/uploads/2021/04/watermelon-1536x864.jpg", "uva": "https://static.vecteezy.com/system/resources/thumbnails/030/639/310/small/grapes-image-hd-free-photo.jpg", "alface": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg/500px-2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg", "citros": "https://static.vecteezy.com/system/resources/thumbnails/052/949/193/small/fresh-oranges-stacked-with-a-sliced-orange-showing-juicy-interior-close-up-photo.jpeg"};
+  var UNIDADES = { banana: 'cx', tomate: 'cx', batata: 'cx', cebola: 'cx', maca: 'cx', mamao: 'cx', melao: 'cx', alface: 'cx', cenoura: 'cx', melancia: 'kg', uva: 'kg', manga: 'kg' };
   var itensAtuais = [];
   var filtroAtual = 'todas';
+  var itemAberto = null;
   function chave(nome) {
     var n = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     var chaves = ['banana','tomate','batata','cebola','cenoura','maca','mamao','manga','melao','melancia','uva','alface','citros'];
@@ -70,6 +119,7 @@
     return 'banana';
   }
   function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
+  function num(v) { return Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
   function renderFiltros() {
     var f = document.getElementById('filtros');
     f.innerHTML = '';
@@ -94,9 +144,56 @@
         '<div class="nome">' + it.cultura + '</div>' +
         '<div class="valor">' + (it.valorTxt || brl(it.preco)) + '</div>' +
         '<div class="data">' + it.data + '</div>';
+      d.addEventListener('click', function () { abrir(it); });
       g.appendChild(d);
     });
   }
+  function precoNumerico(it) {
+    if (typeof it.preco === 'number') return it.preco;
+    var vs = (it.valores || []);
+    return vs.length ? vs[0] : 0;
+  }
+  function abrir(it) {
+    itemAberto = it;
+    var k = chave(it.cultura);
+    var un = it.unidade || UNIDADES[k] || 'kg';
+    it._un = un;
+    document.getElementById('m-img').src = IMGS[k];
+    document.getElementById('m-nome').textContent = it.cultura;
+    var moeda = it.moeda || 'R$';
+    document.getElementById('m-preco').innerHTML = (it.valorTxt || brl(it.preco)) + '<small>/' + (un === 'cx' ? 'caixa' : 'kg') + '</small>';
+    var specs = '';
+    specs += '<div><b>Produto</b><span>' + it.cultura + '</span></div>';
+    specs += '<div><b>Data da cotação</b><span>' + it.data + '</span></div>';
+    specs += '<div><b>Unidade da cotação</b><span>' + (un === 'cx' ? 'Por caixa' : 'Por quilo (kg)') + '</span></div>';
+    specs += '<div><b>Origem do preço</b><span>' + (it.origem || 'Tabela HF Brasil / Cepea') + '</span></div>';
+    if (it.valores && it.valores.length > 1) specs += '<div><b>Faixa na matéria</b><span>' + moeda + ' ' + num(Math.min.apply(null, it.valores)) + ' – ' + num(Math.max.apply(null, it.valores)) + '</span></div>';
+    specs += '<div><b>Fonte</b><span>HF Brasil / Cepea</span></div>';
+    document.getElementById('m-specs').innerHTML = specs;
+    document.getElementById('c-preco').value = precoNumerico(it);
+    document.getElementById('fundo-modal').classList.add('aberto');
+    calcular();
+  }
+  function calcular() {
+    if (!itemAberto) return;
+    var q = parseFloat(document.getElementById('c-qtd').value) || 0;
+    var med = document.getElementById('c-medida').value;
+    var kgcx = parseFloat(document.getElementById('c-kgcx').value) || 20;
+    var preco = parseFloat(document.getElementById('c-preco').value) || 0;
+    var totalKg = med === 'kg' ? q : (med === 't' ? q * 1000 : q * kgcx);
+    var total = itemAberto._un === 'kg' ? totalKg * preco : (totalKg / kgcx) * preco;
+    var moeda = itemAberto.moeda || 'R$';
+    document.getElementById('c-total').textContent = moeda + ' ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('c-detalhe').textContent = 'Carga de ' + num(totalKg) + ' kg • preço de ' + moeda + ' ' + num(preco) + '/' + (itemAberto._un === 'cx' ? 'caixa' : 'kg');
+  }
+  ['c-qtd', 'c-medida', 'c-kgcx', 'c-preco'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calcular);
+    document.getElementById(id).addEventListener('change', calcular);
+  });
+  document.getElementById('m-fechar').addEventListener('click', function () { document.getElementById('fundo-modal').classList.remove('aberto'); });
+  document.getElementById('fundo-modal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('aberto'); });
+  document.getElementById('linha-nanica').addEventListener('click', function () { abrir({ cultura: 'Banana nanica — Norte de Minas', preco: 1.42, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' }); });
+  document.getElementById('linha-prata').addEventListener('click', function () { abrir({ cultura: 'Banana prata — Norte de Minas', preco: 3.40, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' }); });
   var MESES = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' };
   function dataCurta(s) {
     var m = /([A-Za-zç]+)\s+(\d{1,2}),\s*(\d{4})/.exec(s || '');
@@ -118,18 +215,19 @@
               var ps = c.cotacoes || [];
               if (!ps.length) return;
               var nome = slug === 'manga' ? 'Manga exportação' : 'Cenoura';
-              var txt;
+              var txt, moeda = ps[0].moeda || 'R$';
+              var valores = ps.map(function (p) { return p.valor; });
               if (ps[0].moeda === 'US$') {
                 txt = 'US$ ' + ps[0].valor.toFixed(2).replace('.', ',') + '/' + (ps[0].unidade || 'kg');
               } else {
-                var vs = ps.map(function (p) { return p.valor; });
-                var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs);
+                var mn = Math.min.apply(null, valores), mx = Math.max.apply(null, valores);
                 txt = mn === mx ? 'R$ ' + mn.toFixed(2).replace('.', ',') : 'R$ ' + mn.toFixed(2).replace('.', ',') + '–' + mx.toFixed(2).replace('.', ',');
               }
-              itensAtuais.push({ cultura: nome, valorTxt: txt, data: dataCurta(c.data_noticia) });
+              itensAtuais.push({ cultura: nome, valorTxt: txt, data: dataCurta(c.data_noticia), moeda: moeda, valores: valores, unidade: slug === 'manga' ? 'kg' : 'cx', origem: 'Matéria HF Brasil / Cepea' });
             } catch (e) {}
           }).catch(function () {});
         }));
+      })
       .then(function () {
         renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
