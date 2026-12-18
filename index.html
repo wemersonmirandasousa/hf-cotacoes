@@ -132,7 +132,14 @@
       var b = document.createElement('button');
       b.className = 'chip' + (filtroAtual === k ? ' ativo' : '');
       b.innerHTML = (IMGS[k] ? '<img src="' + IMGS[k] + '" alt="">' : '') + vistos[k];
-      b.addEventListener('click', function () { filtroAtual = k; renderFiltros(); renderGrade(); });
+      b.addEventListener('click', function () {
+        filtroAtual = k;
+        if (k !== 'todas') {
+          var it = itensAtuais.filter(function (x) { return chave(x.cultura) === k; })[0];
+          if (it) fixar(it);
+        }
+        renderFiltros(); renderGrade();
+      });
       f.appendChild(b);
     });
   }
