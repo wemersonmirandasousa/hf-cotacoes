@@ -6,38 +6,37 @@
 <title>Cotações HF Brasil</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #f8f5ec; color: #17351d; padding: 0 16px 40px; max-width: 560px; margin: 0 auto; text-align: center; }
-  .topo { background: #14532d; color: #fff; margin: 0 -16px; padding: 22px 16px 18px; border-bottom: 4px solid #c9a227; }
-  .topo .marcas { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #e7c65a; text-transform: uppercase; }
-  .topo .lema { font-size: 11px; letter-spacing: 1px; color: #cfe3d2; text-transform: uppercase; margin-top: 4px; }
-  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; margin-top: 22px; }
-  .sub { color: #5f7263; font-size: 13px; margin: 4px 0 16px; text-transform: uppercase; letter-spacing: 1px; }
-  button#atualizar { background: #14532d; color: #fff; border: 0; font-size: 16px; font-weight: 700; padding: 12px 30px; border-radius: 999px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: inset 0 0 0 2px #c9a227; }
-  button#atualizar:active { transform: scale(.97); }
-  .quando { color: #7d8b7a; font-size: 12px; margin: 10px 0 18px; text-transform: uppercase; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: #f8f5ec; color: #17351d; padding: 0 16px 40px; max-width: 560px; margin: 0 auto; text-align: center; text-transform: uppercase; }
+  .topo { background: #14532d; margin: 0 -16px; padding: 14px 16px; border-bottom: 4px solid #c9a227; }
+  .topo .lema { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #e7c65a; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin-top: 22px; }
+  .sub { color: #5f7263; font-size: 13px; margin: 4px 0 16px; letter-spacing: 1px; }
+  button#atualizar { background: #14532d; color: #fff; border: 0; font-size: 16px; font-weight: 700; padding: 12px 30px; border-radius: 999px; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; box-shadow: inset 0 0 0 2px #c9a227; }
+  .quando { color: #7d8b7a; font-size: 12px; margin: 10px 0 18px; }
   .destaque { border: 2px solid #c9a227; border-radius: 18px; padding: 16px; margin-bottom: 20px; background: #fffdf4; }
-  .destaque .rotulo { color: #a97b0f; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
-  .destaque .linha { padding: 10px 0; }
+  .destaque img { width: 120px; height: 84px; object-fit: cover; border-radius: 12px; }
+  .destaque .rotulo { color: #a97b0f; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin: 8px 0 2px; }
+  .destaque .linha { padding: 8px 0; }
   .destaque .linha + .linha { border-top: 1px solid #eee0b3; }
-  .destaque .nome { display: block; font-size: 17px; font-weight: 700; text-transform: uppercase; }
-  .destaque .valor { display: block; font-size: 30px; font-weight: 800; color: #14532d; }
+  .destaque .nome { display: block; font-size: 16px; font-weight: 700; }
+  .destaque .valor { display: block; font-size: 28px; font-weight: 800; color: #14532d; }
   .destaque .valor small { font-size: 14px; color: #7d8b7a; font-weight: 600; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1.5px solid #cfd8c8; color: #17351d; font-size: 13px; font-weight: 700; padding: 6px 14px 6px 7px; border-radius: 999px; cursor: pointer; text-transform: uppercase; }
+  .chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+  .chip.ativo { background: #14532d; color: #fff; border-color: #14532d; box-shadow: inset 0 0 0 1.5px #c9a227; }
   .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .cartao { background: #ffffff; border: 1px solid #dde5d5; border-top: 3px solid #2e9e4f; border-radius: 16px; padding: 16px 10px; }
-  .cartao .icone { font-size: 34px; line-height: 1; }
-  .cartao .nome { font-size: 14px; font-weight: 700; margin: 10px 0 2px; text-transform: uppercase; }
+  .cartao { background: #fff; border: 1px solid #dde5d5; border-top: 3px solid #2e9e4f; border-radius: 16px; padding: 10px 10px 14px; overflow: hidden; }
+  .cartao img { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; }
+  .cartao .nome { font-size: 14px; font-weight: 700; margin: 10px 0 2px; }
   .cartao .valor { font-size: 21px; font-weight: 800; color: #14532d; }
   .cartao .data { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
-  .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; text-transform: uppercase; }
-  footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; text-transform: uppercase; letter-spacing: 1px; }
-  footer .f-marcas { color: #14532d; font-weight: 800; margin-bottom: 4px; }
+  .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; }
+  footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; letter-spacing: 1px; }
 </style>
 </head>
 <body>
-  <div class="topo">
-    <div class="marcas">Lidera Agro • Aliança Alimentos</div>
-    <div class="lema">Qualidade e compromisso</div>
-  </div>
+  <div class="topo"><div class="lema">Qualidade e compromisso</div></div>
 
   <h1>Cotações de hoje</h1>
   <p class="sub">HF Brasil / Cepea</p>
@@ -45,43 +44,53 @@
   <p class="quando" id="quando">Carregando...</p>
 
   <div class="destaque">
+    <img id="img-destaque" alt="Banana">
     <div class="rotulo">Banana no Norte de Minas</div>
-    <div class="linha"><span class="nome">🍌 Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span></div>
-    <div class="linha"><span class="nome">🍌 Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span></div>
+    <div class="linha"><span class="nome">Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span></div>
+    <div class="linha"><span class="nome">Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span></div>
   </div>
 
+  <div class="filtros" id="filtros"></div>
   <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
   <div class="grade" id="grade"></div>
 
-  <footer>
-    <div class="f-marcas">Lidera Agro • Aliança Alimentos</div>
-    Fonte: HF Brasil / Cepea (hfbrasil.org.br)
-  </footer>
+  <footer>Fonte: HF Brasil / Cepea (hfbrasil.org.br)</footer>
 
 <script>
   var API = 'https://hf-cotacoes-api.vercel.app';
-  var ICONES = [
-    ['banana', '🍌'], ['tomate', '🍅'], ['batata', '🥔'], ['cebola', '🧅'],
-    ['maçã', '🍎'], ['maca', '🍎'], ['mamão', '🧡'], ['mamao', '🧡'],
-    ['manga', '🥭'], ['melão', '🍈'], ['melao', '🍈'], ['melancia', '🍉'],
-    ['uva', '🍇'], ['alface', '🥬'], ['folhosa', '🥬'], ['cenoura', '🥕'],
-    ['citros', '🍊'], ['laranja', '🍊'], ['limão', '🍋']
-  ];
-  function icone(nome) {
-    var n = nome.toLowerCase();
-    for (var i = 0; i < ICONES.length; i++) if (n.indexOf(ICONES[i][0]) >= 0) return ICONES[i][1];
-    return '🌱';
+  var IMGS = {"banana": "https://static.vecteezy.com/system/resources/thumbnails/015/942/809/small/bunch-of-bananas-banana-on-wooden-background-ripe-banana-fruit-on-floor-top-view-free-photo.JPG", "tomate": "https://cdn.creazilla.com/photos/837626/tomato-vegetable-food-photo-md.jpeg", "batata": "https://static.vecteezy.com/system/resources/thumbnails/013/418/050/small/fresh-raw-young-potatoes-in-pile-photo.jpg", "cebola": "https://static.vecteezy.com/system/resources/thumbnails/074/137/672/small/close-up-of-fresh-onions-with-golden-brown-skins-piled-together-in-a-natural-composition-free-photo.jpeg", "cenoura": "https://static.vecteezy.com/system/resources/thumbnails/004/829/199/small/a-bunch-of-freshly-picked-carrots-photo.jpg", "maca": "https://static.vecteezy.com/system/resources/thumbnails/011/653/408/small/fresh-apple-as-a-background-for-designers-freshly-harvested-apples-from-an-apple-tree-photo.jpg", "mamao": "https://static.vecteezy.com/system/resources/thumbnails/028/562/966/small/fresh-ripe-papaya-free-photo.jpg", "manga": "https://static.vecteezy.com/system/resources/thumbnails/007/193/780/small/four-whole-mango-fruits-on-wooden-table-and-cut-into-slices-large-juicy-bright-ripe-yellow-fruits-photo.jpg", "melao": "https://static.vecteezy.com/system/resources/thumbnails/047/985/655/small/sweet-and-fresh-melons-are-appetizing-isolated-on-white-background-photo.JPG", "melancia": "https://www.nutritionfact.in/wp-content/uploads/2021/04/watermelon-1536x864.jpg", "uva": "https://static.vecteezy.com/system/resources/thumbnails/030/639/310/small/grapes-image-hd-free-photo.jpg", "alface": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg/500px-2018-06-01_%28129%29_Lactuca_sativa_%28garden_lettuce%29_Nature_at_Bichlh%C3%A4usl_in_Frankenfels%2C_Austria.jpg", "citros": "https://static.vecteezy.com/system/resources/thumbnails/052/949/193/small/fresh-oranges-stacked-with-a-sliced-orange-showing-juicy-interior-close-up-photo.jpeg"};
+  var itensAtuais = [];
+  var filtroAtual = 'todas';
+  function chave(nome) {
+    var n = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var chaves = ['banana','tomate','batata','cebola','cenoura','maca','mamao','manga','melao','melancia','uva','alface','citros'];
+    for (var i = 0; i < chaves.length; i++) if (n.indexOf(chaves[i]) >= 0) return chaves[i];
+    if (n.indexOf('folhosa') >= 0) return 'alface';
+    if (n.indexOf('laranja') >= 0 || n.indexOf('limao') >= 0) return 'citros';
+    return 'banana';
   }
-  function brl(v) {
-    return 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
+  function renderFiltros() {
+    var f = document.getElementById('filtros');
+    f.innerHTML = '';
+    var vistos = { todas: 'Todas' };
+    itensAtuais.forEach(function (it) { vistos[chave(it.cultura)] = it.cultura.split(' ')[0]; });
+    Object.keys(vistos).forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'chip' + (filtroAtual === k ? ' ativo' : '');
+      b.innerHTML = (IMGS[k] ? '<img src="' + IMGS[k] + '" alt="">' : '') + vistos[k];
+      b.addEventListener('click', function () { filtroAtual = k; renderFiltros(); renderGrade(); });
+      f.appendChild(b);
+    });
   }
-  function render(itens) {
+  function renderGrade() {
     var g = document.getElementById('grade');
     g.innerHTML = '';
-    itens.forEach(function (it) {
+    itensAtuais.filter(function (it) { return filtroAtual === 'todas' || chave(it.cultura) === filtroAtual; })
+    .forEach(function (it) {
       var d = document.createElement('div');
       d.className = 'cartao';
-      d.innerHTML = '<div class="icone">' + icone(it.cultura) + '</div>' +
+      d.innerHTML = '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
         '<div class="nome">' + it.cultura + '</div>' +
         '<div class="valor">' + brl(it.preco) + '</div>' +
         '<div class="data">' + it.data + '</div>';
@@ -93,16 +102,17 @@
     fetch(API + '/api/tabela')
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        render(d.itens);
+        itensAtuais = d.itens;
+        renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
-        document.getElementById('quando').textContent =
-          'Atualizado em ' + new Date().toLocaleString('pt-BR');
+        document.getElementById('quando').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR');
       })
       .catch(function () {
         document.getElementById('erro').style.display = 'block';
         document.getElementById('quando').textContent = '';
       });
   }
+  document.getElementById('img-destaque').src = IMGS['banana'];
   document.getElementById('atualizar').addEventListener('click', carregar);
   carregar();
 </script>
