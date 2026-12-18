@@ -92,10 +92,17 @@
       d.className = 'cartao';
       d.innerHTML = '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
         '<div class="nome">' + it.cultura + '</div>' +
-        '<div class="valor">' + brl(it.preco) + '</div>' +
+        '<div class="valor">' + (it.valorTxt || brl(it.preco)) + '</div>' +
         '<div class="data">' + it.data + '</div>';
       g.appendChild(d);
     });
+  }
+  var MESES = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' };
+  function dataCurta(s) {
+    var m = /([A-Za-zç]+)\s+(\d{1,2}),\s*(\d{4})/.exec(s || '');
+    if (!m) return s || '';
+    var mes = MESES[m[1].toLowerCase()] || '';
+    return ('0' + m[2]).slice(-2) + '/' + mes + '/' + m[3];
   }
   function carregar() {
     document.getElementById('quando').textContent = 'Atualizando...';
@@ -103,6 +110,15 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         itensAtuais = d.itens;
+        return fetch(API + '/api/cotacoes/manga').then(function (r) { return r.json(); }).then(function (mg) {
+          try {
+            var c = mg.cotacoes[0];
+            var p = c.cotacoes[0];
+            if (p) itensAtuais.push({ cultura: 'Manga exportação', valorTxt: 'US$ ' + String(p.valor.toFixed(2)).replace('.', ',') + '/' + p.unidade, data: dataCurta(c.data_noticia) });
+          } catch (e) {}
+        }).catch(function () {});
+      })
+      .then(function () {
         renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
         document.getElementById('quando').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR');
