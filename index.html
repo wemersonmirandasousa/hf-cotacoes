@@ -110,14 +110,26 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         itensAtuais = d.itens;
-        return fetch(API + '/api/cotacoes/manga').then(function (r) { return r.json(); }).then(function (mg) {
-          try {
-            var c = mg.cotacoes[0];
-            var p = c.cotacoes[0];
-            if (p) itensAtuais.push({ cultura: 'Manga exportação', valorTxt: 'US$ ' + String(p.valor.toFixed(2)).replace('.', ',') + '/' + p.unidade, data: dataCurta(c.data_noticia) });
-          } catch (e) {}
-        }).catch(function () {});
-      })
+        var faltantes = ['manga', 'cenoura'];
+        return Promise.all(faltantes.map(function (slug) {
+          return fetch(API + '/api/cotacoes/' + slug).then(function (r) { return r.json(); }).then(function (mg) {
+            try {
+              var c = mg.cotacoes[0];
+              var ps = c.cotacoes || [];
+              if (!ps.length) return;
+              var nome = slug === 'manga' ? 'Manga exportação' : 'Cenoura';
+              var txt;
+              if (ps[0].moeda === 'US$') {
+                txt = 'US$ ' + ps[0].valor.toFixed(2).replace('.', ',') + '/' + (ps[0].unidade || 'kg');
+              } else {
+                var vs = ps.map(function (p) { return p.valor; });
+                var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs);
+                txt = mn === mx ? 'R$ ' + mn.toFixed(2).replace('.', ',') : 'R$ ' + mn.toFixed(2).replace('.', ',') + '–' + mx.toFixed(2).replace('.', ',');
+              }
+              itensAtuais.push({ cultura: nome, valorTxt: txt, data: dataCurta(c.data_noticia) });
+            } catch (e) {}
+          }).catch(function () {});
+        }));
       .then(function () {
         renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
