@@ -224,6 +224,20 @@
       aviso.style.display = 'block';
     } else { aviso.style.display = 'none'; }
   }
+  function valorQuilo(it) {
+    var un = it.unidade || UNIDADES[chave(it.cultura)] || 'kg';
+    if (it.moeda === 'US$') {
+      var b = (it.valores && it.valores.length) ? it.valores[0] : 0;
+      return DOLAR ? brl(b * DOLAR) + '/KG' : 'US$ ' + num(b) + '/KG';
+    }
+    if (typeof it.preco === 'number') return un === 'cx' ? brl(it.preco / 20) + '/KG' : brl(it.preco) + '/KG';
+    if (it.valores && it.valores.length) {
+      var mn = Math.min.apply(null, it.valores), mx = Math.max.apply(null, it.valores);
+      if (un === 'cx') { mn = mn / 20; mx = mx / 20; }
+      return mn === mx ? brl(mn) + '/KG' : brl(mn) + '–' + brl(mx) + '/KG';
+    }
+    return it.valorTxt || '';
+  }
   function renderGrade() {
     var g = document.getElementById('grade');
     g.innerHTML = '';
@@ -235,8 +249,7 @@
       d.innerHTML = (selo ? '<span class="selo ' + selo.tipo + '">' + selo.txt + '</span>' : '') +
         '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
         '<div class="nome">' + it.cultura + '</div>' +
-        '<div class="valor">' + (it.valorTxt || brl(it.preco)) + '</div>' +
-        (it.moeda === 'US$' && DOLAR && it.valores && it.valores.length ? '<div class="data" style="color:#14532d;font-weight:700">≈ ' + brl(it.valores[0] * DOLAR) + '/' + (it.unidade || 'kg') + ' no dólar de hoje</div>' : '') +
+        '<div class="valor">' + valorQuilo(it) + '</div>' +
         '<div class="data">' + it.data + '</div>';
       d.addEventListener('click', function () { abrir(it); });
       g.appendChild(d);
