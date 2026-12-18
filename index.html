@@ -17,6 +17,7 @@
   .destaque img { width: 120px; height: 84px; object-fit: cover; border-radius: 12px; }
   .destaque .rotulo { color: #a97b0f; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin: 8px 0 2px; }
   .destaque .linha { padding: 8px 0; cursor: pointer; }
+  .destaque .data { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
   .destaque .linha + .linha { border-top: 1px solid #eee0b3; }
   .destaque .nome { display: block; font-size: 16px; font-weight: 700; }
   .destaque .valor { display: block; font-size: 28px; font-weight: 800; color: #14532d; }
@@ -63,12 +64,7 @@
   <button id="atualizar">Atualizar</button>
   <p class="quando" id="quando">Carregando...</p>
 
-  <div class="destaque">
-    <img id="img-destaque" alt="Banana">
-    <div class="rotulo">Banana no Norte de Minas</div>
-    <div class="linha" id="linha-nanica"><span class="nome">Banana nanica</span><span class="valor">R$ 1,42<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>
-    <div class="linha" id="linha-prata"><span class="nome">Banana prata</span><span class="valor">R$ 3,40<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>
-  </div>
+  <div class="destaque" id="destaque"></div>
 
   <div class="filtros" id="filtros"></div>
   <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
@@ -155,6 +151,7 @@
   }
   function abrir(it) {
     itemAberto = it;
+    fixar(it);
     var k = chave(it.cultura);
     var un = it.unidade || UNIDADES[k] || 'kg';
     it._un = un;
@@ -192,8 +189,40 @@
   });
   document.getElementById('m-fechar').addEventListener('click', function () { document.getElementById('fundo-modal').classList.remove('aberto'); });
   document.getElementById('fundo-modal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('aberto'); });
-  document.getElementById('linha-nanica').addEventListener('click', function () { abrir({ cultura: 'Banana nanica — Norte de Minas', preco: 1.42, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' }); });
-  document.getElementById('linha-prata').addEventListener('click', function () { abrir({ cultura: 'Banana prata — Norte de Minas', preco: 3.40, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' }); });
+  var BANANA_NM = [
+    { cultura: 'Banana nanica — Norte de Minas', preco: 1.42, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' },
+    { cultura: 'Banana prata — Norte de Minas', preco: 3.40, data: '27/11/2026', unidade: 'kg', origem: 'Matéria HF Brasil / Cepea' }
+  ];
+  function itemSalvo() {
+    try { var s = localStorage.getItem('hf-ultima'); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  }
+  function renderDestaque() {
+    var d = document.getElementById('destaque');
+    var salvo = itemSalvo();
+    if (salvo) {
+      var un = salvo.unidade || UNIDADES[chave(salvo.cultura)] || 'kg';
+      d.innerHTML = '<img src="' + IMGS[chave(salvo.cultura)] + '" alt="">' +
+        '<div class="rotulo">Última fruta consultada</div>' +
+        '<div class="linha" id="linha-salva"><span class="nome">' + salvo.cultura + '</span>' +
+        '<span class="valor">' + (salvo.valorTxt || brl(salvo.preco)) + '<small>/' + (un === 'cx' ? 'caixa' : 'kg') + '</small></span>' +
+        '<div class="data">' + salvo.data + '</div><span class="toque">Toque para detalhes e cálculo</span></div>';
+      document.getElementById('linha-salva').addEventListener('click', function () { abrir(salvo); });
+    } else {
+      d.innerHTML = '<img src="' + IMGS['banana'] + '" alt="">' +
+        '<div class="rotulo">Banana no Norte de Minas</div>' +
+        BANANA_NM.map(function (b, i) {
+          return '<div class="linha" data-i="' + i + '"><span class="nome">' + b.cultura.split(' — ')[0] + '</span>' +
+          '<span class="valor">' + brl(b.preco) + '<small>/kg</small></span><span class="toque">Toque para detalhes e cálculo</span></div>';
+        }).join('');
+      d.querySelectorAll('.linha').forEach(function (el) {
+        el.addEventListener('click', function () { abrir(BANANA_NM[Number(el.getAttribute('data-i'))]); });
+      });
+    }
+  }
+  function fixar(it) {
+    try { localStorage.setItem('hf-ultima', JSON.stringify(it)); } catch (e) {}
+    renderDestaque();
+  }
   var MESES = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' };
   function dataCurta(s) {
     var m = /([A-Za-zç]+)\s+(\d{1,2}),\s*(\d{4})/.exec(s || '');
@@ -238,7 +267,7 @@
         document.getElementById('quando').textContent = '';
       });
   }
-  document.getElementById('img-destaque').src = IMGS['banana'];
+  renderDestaque();
   document.getElementById('atualizar').addEventListener('click', carregar);
   carregar();
 </script>
