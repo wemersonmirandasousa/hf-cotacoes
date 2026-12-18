@@ -34,6 +34,12 @@
   .cartao .nome { font-size: 14px; font-weight: 700; margin: 10px 0 2px; }
   .cartao .valor { font-size: 21px; font-weight: 800; color: #14532d; }
   .cartao .data { font-size: 11px; color: #7d8b7a; margin-top: 2px; }
+  .cartao { position: relative; }
+  .selo { position: absolute; top: 16px; right: 16px; font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 4px 8px; border-radius: 999px; color: #fff; }
+  .selo.subiu { background: #b3261e; }
+  .selo.baixou { background: #2e9e4f; }
+  .selo.novo { background: #c9a227; color: #17351d; }
+  .aviso-mudancas { display: none; background: #fff3cd; border: 1.5px solid #c9a227; color: #6b5410; border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 700; margin-bottom: 16px; line-height: 1.5; }
   .erro { color: #b3261e; font-size: 14px; padding: 14px 0; display: none; }
   footer { color: #7d8b7a; font-size: 11px; margin-top: 26px; letter-spacing: 1px; }
   .fundo-modal { display: none; position: fixed; inset: 0; background: rgba(10,30,16,.55); z-index: 50; padding: 18px 14px; overflow-y: auto; }
@@ -68,6 +74,7 @@
 
   <div class="filtros" id="filtros"></div>
   <p class="erro" id="erro">Não consegui atualizar agora. Mostrando a última leitura.</p>
+  <div class="aviso-mudancas" id="aviso-mudancas"></div>
   <div class="grade" id="grade"></div>
 
   <footer>Fonte: HF Brasil / Cepea (hfbrasil.org.br)</footer>
@@ -129,6 +136,39 @@
       f.appendChild(b);
     });
   }
+  function ultimosVistos() {
+    try { var s = localStorage.getItem('hf-vistos'); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  }
+  function valorComparavel(it) {
+    if (typeof it.preco === 'number') return it.preco;
+    return (it.valores && it.valores.length) ? it.valores[0] : null;
+  }
+  function detectarMudancas() {
+    var vistos = ultimosVistos();
+    var mudancas = [];
+    window._selos = {};
+    if (vistos) {
+      itensAtuais.forEach(function (it) {
+        var atual = valorComparavel(it);
+        var antes = vistos[it.cultura];
+        if (atual === null) return;
+        if (antes === undefined) { window._selos[it.cultura] = { tipo: 'novo', txt: 'NOVO' }; mudancas.push(it.cultura + ': entrou na lista'); }
+        else if (antes !== atual) {
+          var subiu = atual > antes;
+          window._selos[it.cultura] = { tipo: subiu ? 'subiu' : 'baixou', txt: (subiu ? 'SUBIU DE ' : 'BAIXOU DE ') + num(antes) };
+          mudancas.push(it.cultura + ': era ' + num(antes) + ', agora ' + num(atual));
+        }
+      });
+    }
+    var novos = {};
+    itensAtuais.forEach(function (it) { var v = valorComparavel(it); if (v !== null) novos[it.cultura] = v; });
+    try { localStorage.setItem('hf-vistos', JSON.stringify(novos)); } catch (e) {}
+    var aviso = document.getElementById('aviso-mudancas');
+    if (mudancas.length) {
+      aviso.innerHTML = 'VALORES ALTERADOS DESDE A SUA ÚLTIMA VISITA:<br>' + mudancas.join('<br>');
+      aviso.style.display = 'block';
+    } else { aviso.style.display = 'none'; }
+  }
   function renderGrade() {
     var g = document.getElementById('grade');
     g.innerHTML = '';
@@ -136,7 +176,9 @@
     .forEach(function (it) {
       var d = document.createElement('div');
       d.className = 'cartao';
-      d.innerHTML = '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
+      var selo = (window._selos || {})[it.cultura];
+      d.innerHTML = (selo ? '<span class="selo ' + selo.tipo + '">' + selo.txt + '</span>' : '') +
+        '<img src="' + IMGS[chave(it.cultura)] + '" alt="">' +
         '<div class="nome">' + it.cultura + '</div>' +
         '<div class="valor">' + (it.valorTxt || brl(it.preco)) + '</div>' +
         '<div class="data">' + it.data + '</div>';
@@ -258,6 +300,7 @@
         }));
       })
       .then(function () {
+        detectarMudancas();
         renderFiltros(); renderGrade();
         document.getElementById('erro').style.display = 'none';
         document.getElementById('quando').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR');
